@@ -48,6 +48,23 @@ Aria2t gives the aria2 engine a proper interface, in the browser and in the term
   <img alt="Aria2t showing active downloads with progress and speed" src="https://raw.githubusercontent.com/c0nn3ct-info/.github/main/profile/media/aria2t-light.png">
 </picture>
 
+## <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/c0nn3ct-info/chatrig/main/docs/assets/logo-dark.svg"><img src="https://raw.githubusercontent.com/c0nn3ct-info/chatrig/main/docs/assets/logo-light.svg" width="28" align="absmiddle" alt=""></picture> [chatrig](https://github.com/c0nn3ct-info/chatrig) · coding agent on AI web chats
+
+[![chatrig project page](https://img.shields.io/badge/site-chatrig.c0nn3ct.info-c6922a?style=flat-square&labelColor=16161e)](https://chatrig.c0nn3ct.info)
+[![chatrig repository](https://img.shields.io/badge/github-chatrig-c6922a?style=flat-square&labelColor=16161e&logo=github&logoColor=c6922a)](https://github.com/c0nn3ct-info/chatrig)
+[![chatrig latest release](https://img.shields.io/github/v/release/c0nn3ct-info/chatrig?label=release&style=flat-square&labelColor=16161e&color=c6922a)](https://github.com/c0nn3ct-info/chatrig/releases/latest)
+
+The chatrig agent works on your code through the AI web chats you already use and needs no API key.
+
+- Start it from T3 Code or the terminal, and connect OpenAI-compatible tools to its local proxy.
+- The agent edits files and runs commands on your machine, and shows each edit that needs approval as a diff.
+- Qwen Web, Gemini Web, ChatGPT and Claude work as one agent, and a conversation moves to another service when one runs out of limits.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/c0nn3ct-info/.github/main/profile/media/chatrig-dark.png">
+  <img alt="The chatrig tile: AI web chat as a full-featured agent" src="https://raw.githubusercontent.com/c0nn3ct-info/.github/main/profile/media/chatrig-light.png">
+</picture>
+
 ## ✨ Five principles we put into practice
 
 - **We build the tools we need.** Every product so far began with a task one of us could not finish with the tools at

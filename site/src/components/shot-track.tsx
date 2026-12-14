@@ -75,7 +75,10 @@ export function ShotTrack({ shots, at = 0, label, pick, onSurface, eager, auto }
   const { playing, beat } = useAutoplay(frame, track, shots.length, Boolean(auto));
   // A looping track carries the first capture twice, and the second copy is
   // where the loop closes: see useLoop.
-  const loop = Boolean(auto) && shots.length > 1;
+  // A single capture has nowhere to go: no chevrons and no readout, which
+  // would only offer a control that does nothing and count to one.
+  const many = shots.length > 1;
+  const loop = Boolean(auto) && many;
   useLoop(track, loop);
 
   return (
@@ -125,36 +128,40 @@ export function ShotTrack({ shots, at = 0, label, pick, onSurface, eager, auto }
           </div>
         )}
       </div>
-      <button
-        type="button"
-        className="shot-nav shot-nav-prev"
-        onClick={() => step(track as HTMLDivElement, -1)}
-        aria-label={t('home.work.shot_prev')}
-      >
-        <ChevronLeft className="h-[18px] w-[18px] rtl:-scale-x-100" aria-hidden />
-      </button>
-      <button
-        type="button"
-        className="shot-nav shot-nav-next"
-        onClick={() => step(track as HTMLDivElement, 1)}
-        aria-label={t('home.work.shot_next')}
-      >
-        <ChevronRight className="h-[18px] w-[18px] rtl:-scale-x-100" aria-hidden />
-      </button>
-      {/* Which capture, out of how many: one mark each, and a bright one that
-          travels between them on the scroller's own timeline, so it is exact at
-          any position rather than at the ones a script thought about. While the
-          captures are turning themselves over, the bright mark fills over the
-          dwell, which is the carousel saying the next one is coming. */}
-      <div className="shot-progress" data-playing={playing || undefined} aria-hidden>
-        {shots.map((shot) => (
-          <span className="shot-seg" key={shot.light} />
-        ))}
-        {/* Keyed on the beat so a dwell the reader restarted takes the fill
-            with it: the animation is the browser's, and the only way to start
-            one again is a new element. */}
-        <span className="shot-at" key={beat} />
-      </div>
+      {many && (
+        <>
+          <button
+            type="button"
+            className="shot-nav shot-nav-prev"
+            onClick={() => step(track as HTMLDivElement, -1)}
+            aria-label={t('home.work.shot_prev')}
+          >
+            <ChevronLeft className="h-[18px] w-[18px] rtl:-scale-x-100" aria-hidden />
+          </button>
+          <button
+            type="button"
+            className="shot-nav shot-nav-next"
+            onClick={() => step(track as HTMLDivElement, 1)}
+            aria-label={t('home.work.shot_next')}
+          >
+            <ChevronRight className="h-[18px] w-[18px] rtl:-scale-x-100" aria-hidden />
+          </button>
+          {/* Which capture, out of how many: one mark each, and a bright one that
+              travels between them on the scroller's own timeline, so it is exact at
+              any position rather than at the ones a script thought about. While the
+              captures are turning themselves over, the bright mark fills over the
+              dwell, which is the carousel saying the next one is coming. */}
+          <div className="shot-progress" data-playing={playing || undefined} aria-hidden>
+            {shots.map((shot) => (
+              <span className="shot-seg" key={shot.light} />
+            ))}
+            {/* Keyed on the beat so a dwell the reader restarted takes the fill
+                with it: the animation is the browser's, and the only way to start
+                one again is a new element. */}
+            <span className="shot-at" key={beat} />
+          </div>
+        </>
+      )}
     </div>
   );
 }

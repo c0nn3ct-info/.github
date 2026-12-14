@@ -20,7 +20,7 @@ describe('SiteFooter', () => {
     expect(within(footer).queryByText(/publish source/)).toBeNull();
   });
 
-  it('links both products at their own sites', () => {
+  it('links every product at its own site', () => {
     render(<SiteFooter />);
     const products = screen.getByRole('navigation', { name: 'Products' });
     expect(within(products).getByRole('link', { name: 'Noctis' })).toHaveAttribute(
@@ -30,6 +30,10 @@ describe('SiteFooter', () => {
     expect(within(products).getByRole('link', { name: 'Aria2t' })).toHaveAttribute(
       'href',
       'https://aria2t.c0nn3ct.info',
+    );
+    expect(within(products).getByRole('link', { name: 'chatrig' })).toHaveAttribute(
+      'href',
+      'https://chatrig.c0nn3ct.info',
     );
   });
 

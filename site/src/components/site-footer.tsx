@@ -2,8 +2,8 @@ import type { ComponentType, ReactNode, SVGProps } from 'react';
 import { Github, Languages, Mail } from 'lucide-react';
 import { C0nn3ctMark } from '@/components/c0nn3ct-mark';
 import { pairPath } from '@/components/language-switcher';
-import { Aria2tMark, NoctisMark } from '@/components/product-mark';
-import { ARIA2T_SITE, NOCTIS_SITE, ORG_URL, PRODUCT_NAME, mailto } from '@/constants';
+import { Aria2tMark, ChatrigMark, NoctisMark } from '@/components/product-mark';
+import { ARIA2T_SITE, CHATRIG_SITE, NOCTIS_SITE, ORG_URL, PRODUCT_NAME, mailto } from '@/constants';
 import { LOCALES, LOCALE_LABEL, getLocale, localePath, t } from '../i18n';
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
@@ -64,6 +64,9 @@ export function SiteFooter() {
             </FooterLink>
             <FooterLink href={ARIA2T_SITE} icon={Aria2tMark}>
               {PRODUCT_NAME.aria2t}
+            </FooterLink>
+            <FooterLink href={CHATRIG_SITE} icon={ChatrigMark}>
+              {PRODUCT_NAME.chatrig}
             </FooterLink>
           </FooterColumn>
           <FooterColumn label={t('footer.reach')}>

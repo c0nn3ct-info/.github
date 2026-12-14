@@ -246,6 +246,13 @@
     --led-noctis-ink: hsl(258 56% 45%);
     --led-aria2t: hsl(225 65% 45%);
     --led-aria2t-ink: hsl(225 65% 45%);
+    /* chatrig's brand amber. Its own light tone, #c07c00, is a logo colour
+     * and measures 3.11 on the page's surface, so the lamp takes the identity's
+     * deeper fallback (3.63 on the surface, 3.12 on container-high) and the
+     * -ink text a darker cut of the same amber: 5.1 on the card, 4.62 on the
+     * surface. */
+    --led-chatrig: #b37000;
+    --led-chatrig-ink: #9a6200;
     --led-next: #7a7a86;
     --led-next-ink: #63636e;
     --wire-go: #4b9022;
@@ -353,6 +360,8 @@
     --led-noctis-ink: hsl(256 92% 86%);
     --led-aria2t: hsl(221 85% 72%);
     --led-aria2t-ink: hsl(221 85% 72%);
+    --led-chatrig: #c6922a;
+    --led-chatrig-ink: #c6922a;
     --led-next: #9a9aa6;
     --led-next-ink: #9a9aa6;
     --wire-go: #9ece6a;
@@ -418,6 +427,8 @@
       --led-noctis-ink: hsl(256 92% 86%);
       --led-aria2t: hsl(221 85% 72%);
       --led-aria2t-ink: hsl(221 85% 72%);
+      --led-chatrig: #c6922a;
+      --led-chatrig-ink: #c6922a;
       --led-next: #9a9aa6;
       --led-next-ink: #9a9aa6;
       --wire-go: #9ece6a;
@@ -1577,6 +1588,10 @@
   [data-product='aria2t'] {
     --led: var(--led-aria2t);
     --led-ink: var(--led-aria2t-ink);
+  }
+  [data-product='chatrig'] {
+    --led: var(--led-chatrig);
+    --led-ink: var(--led-chatrig-ink);
   }
   [data-product='next'] {
     --led: var(--led-next);

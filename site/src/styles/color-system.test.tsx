@@ -26,15 +26,15 @@ describe('product colour', () => {
   // apart from. These are the two lists where all three sit together.
   it('marks every product in the hero index', () => {
     const { container } = render(<Hero onPick={() => {}} />);
-    expect(lamps(container)).toEqual(['noctis', 'aria2t', 'next']);
+    expect(lamps(container)).toEqual(['noctis', 'aria2t', 'chatrig', 'next']);
   });
 
   it('marks every product in the work rail', () => {
     const { container } = render(<WorkHarness />);
-    // The rail carries all three; the open pane's fact cards count facts, not
+    // The rail carries all four; the open pane's fact cards count facts, not
     // products, so they stay unlit.
     const rail = container.querySelector('[role="tablist"]') as HTMLElement;
-    expect(lamps(rail)).toEqual(['noctis', 'aria2t', 'next']);
+    expect(lamps(rail)).toEqual(['noctis', 'aria2t', 'chatrig', 'next']);
   });
 
   it('leaves ordinals that count something other than a product alone', () => {
@@ -81,7 +81,7 @@ describe('the unshipped product', () => {
   it('is the one product with no link out of the hero index', () => {
     const { container } = render(<Hero onPick={() => {}} />);
     const rows = [...container.querySelectorAll('.index-row')];
-    expect(rows.map((r) => r.tagName.toLowerCase())).toEqual(['a', 'a', 'div']);
+    expect(rows.map((r) => r.tagName.toLowerCase())).toEqual(['a', 'a', 'a', 'div']);
   });
 });
 

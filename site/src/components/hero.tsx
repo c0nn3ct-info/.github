@@ -149,6 +149,13 @@ export function Hero({ onPick }: { onPick: (p: Project) => void }) {
         />
         <IndexRow
           ordinal="03"
+          product="chatrig"
+          name={PRODUCT_NAME.chatrig}
+          status={t('home.index.chatrig_status')}
+          onPick={() => onPick('chatrig')}
+        />
+        <IndexRow
+          ordinal="04"
           product="next"
           name={t('home.index.next_name')}
           status={t('home.index.next_status')}

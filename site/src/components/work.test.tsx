@@ -11,13 +11,14 @@ function Harness({ start = 'noctis' as Project }) {
 }
 
 describe('Work rail', () => {
-  it('offers the three slots as a tablist, opening on noctis', () => {
+  it('offers the four slots as a tablist, opening on noctis', () => {
     render(<Harness />);
     const tabs = screen.getAllByRole('tab');
     expect(tabs.map((b) => b.textContent)).toEqual([
       '01Noctisproxy client',
       '02Aria2tdownload manager',
-      '03Workshopwhat comes next',
+      '03chatrigcoding agent',
+      '04Workshopwhat comes next',
     ]);
     expect(tabs[0]).toHaveAttribute('aria-selected', 'true');
   });
@@ -95,6 +96,8 @@ describe('Work rail', () => {
     await userEvent.keyboard('{ArrowDown}');
     expect(screen.getByRole('tabpanel')).toHaveAttribute('id', 'aria2t');
     await userEvent.keyboard('{ArrowDown}');
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('id', 'chatrig');
+    await userEvent.keyboard('{ArrowDown}');
     expect(screen.getByRole('tabpanel')).toHaveAttribute('id', 'next');
     await userEvent.keyboard('{ArrowDown}');
     expect(screen.getByRole('tabpanel')).toHaveAttribute('id', 'noctis');
@@ -115,7 +118,7 @@ describe('Work rail', () => {
   it('names a controlled pane only on the tab whose pane exists', () => {
     render(<Harness />);
     const tabs = screen.getAllByRole('tab');
-    expect(tabs.map((b) => b.getAttribute('aria-controls'))).toEqual(['noctis', null, null]);
+    expect(tabs.map((b) => b.getAttribute('aria-controls'))).toEqual(['noctis', null, null, null]);
   });
 
   it('leaves other keys to the browser', async () => {
@@ -153,7 +156,7 @@ describe('Work rail marker', () => {
     fireResize();
     expect(mark(container)).toEqual(['0px', '78']);
     await userEvent.click(screen.getByRole('tab', { name: /Workshop/ }));
-    expect(mark(container)).toEqual(['156px', '78']);
+    expect(mark(container)).toEqual(['234px', '78']);
   });
 
   // A row wraps its name at a narrow width, and the marker has to match its
@@ -344,6 +347,30 @@ describe('Work panes', () => {
     expect(screen.getByRole('link', { name: /Project page/ })).toHaveAttribute(
       'href',
       'https://aria2t.c0nn3ct.info',
+    );
+  });
+
+  // chatrig has no interface of its own to capture, so its pane holds the promo
+  // tile alone, with no chevrons to step through a set of one and no readout
+  // counting to one.
+  it('gives chatrig its promo tile, its own line and the two places it has', () => {
+    const { container } = render(<Harness start="chatrig" />);
+    const shots = screen.getAllByRole('img');
+    expect(shots).toHaveLength(1);
+    expect(shots[0]).toHaveAttribute('src', '/media/chatrig-promo-light.webp');
+    expect(shots[0]).toHaveAttribute('alt', 'chatrig · Overview');
+    expect(screen.getByText('coding agent on AI web chats')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Next screen/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Previous screen/ })).toBeNull();
+    expect(container.querySelector('.shot-progress')).toBeNull();
+    expect(screen.queryByRole('link', { name: /Chrome Web Store/ })).toBeNull();
+    expect(screen.getByRole('link', { name: /Project page/ })).toHaveAttribute(
+      'href',
+      'https://chatrig.c0nn3ct.info',
+    );
+    expect(screen.getByRole('link', { name: /GitHub/ })).toHaveAttribute(
+      'href',
+      'https://github.com/c0nn3ct-info/chatrig',
     );
   });
 

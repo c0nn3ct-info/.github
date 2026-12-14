@@ -17,12 +17,13 @@ describe('Hero', () => {
     expect(screen.getByRole('link', { name: /See the products/ })).toHaveAttribute('href', '#work');
   });
 
-  it('indexes both shipped products with their status', () => {
+  it('indexes every listed product with its status', () => {
     render(<Hero onPick={vi.fn()} />);
     const index = screen.getByRole('complementary', { name: 'The products, in order' });
     expect(index).toBeInTheDocument();
     expect(screen.getByText('proxy client · out now')).toBeInTheDocument();
     expect(screen.getByText('download manager · soon')).toBeInTheDocument();
+    expect(screen.getByText('coding agent · out now')).toBeInTheDocument();
   });
 
   it('hands the work section the product a reader picked from the index', async () => {
@@ -32,9 +33,11 @@ describe('Hero', () => {
     expect(onPick).toHaveBeenCalledWith('noctis');
     await userEvent.click(screen.getByRole('link', { name: /Aria2t/ }));
     expect(onPick).toHaveBeenCalledWith('aria2t');
+    await userEvent.click(screen.getByRole('link', { name: /chatrig/ }));
+    expect(onPick).toHaveBeenCalledWith('chatrig');
   });
 
-  it('lists the unbuilt third slot as a statement rather than a control', () => {
+  it('lists the unbuilt last slot as a statement rather than a control', () => {
     render(<Hero onPick={vi.fn()} />);
     expect(screen.getByText('Workshop')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Workshop/ })).toBeNull();
@@ -60,7 +63,7 @@ describe('Hero', () => {
 describe('the ring text', () => {
   const SEP = '\u00a0/\u00a0';
   const FIVE =
-    ['We put no advertising in our products', 'Our products work without an account',
+    ['We put no advertising in our products', 'Our products need no account with us',
       'We do not track how you use them', 'You can leave without losing your data',
       'You can verify each promise'].join(SEP) + SEP;
 

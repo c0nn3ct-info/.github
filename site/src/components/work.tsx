@@ -9,13 +9,15 @@ import {
 import { ArrowDown, Chrome, Github, Globe, Mail, type LucideIcon } from 'lucide-react';
 import { enterEase } from '@/lib/ease';
 import { C0nn3ctMark } from '@/components/c0nn3ct-mark';
-import { Aria2tMark, NoctisMark } from '@/components/product-mark';
+import { Aria2tMark, ChatrigMark, NoctisMark } from '@/components/product-mark';
 import { Lightbox } from '@/components/lightbox';
 import { ShotTrack, type Shot } from '@/components/shot-track';
 import { nextIndex } from '@/lib/roving';
 import {
   ARIA2T_SITE,
   ARIA2T_SRC,
+  CHATRIG_SITE,
+  CHATRIG_SRC,
   NOCTIS_SITE,
   NOCTIS_SRC,
   NOCTIS_STORE,
@@ -24,9 +26,9 @@ import {
 } from '@/constants';
 import { t } from '../i18n';
 
-export type Project = 'noctis' | 'aria2t' | 'next';
+export type Project = 'noctis' | 'aria2t' | 'chatrig' | 'next';
 
-export const PROJECTS: readonly Project[] = ['noctis', 'aria2t', 'next'];
+export const PROJECTS: readonly Project[] = ['noctis', 'aria2t', 'chatrig', 'next'];
 
 /** The screens each product has, in the order its carousel shows them. Both
  * sets come from the products' own screenshot skills at 1280x800, which is the
@@ -36,6 +38,10 @@ const SLIDES: Partial<Record<Project, readonly string[]>> = {
   // says what it does before the reader is asked to read an interface.
   noctis: ['promo', 'home', 'routing', 'settings'],
   aria2t: ['promo', 'home', 'detail', 'settings'],
+  // chatrig has no interface of its own to capture: it works inside the
+  // reader's client and the web chats, so it shows its promo tile alone
+  // (owner-directed).
+  chatrig: ['promo'],
 };
 
 /** Each product's own mark, from its own repository. The workshop has no
@@ -43,6 +49,7 @@ const SLIDES: Partial<Record<Project, readonly string[]>> = {
 const MARK: Record<Project, typeof C0nn3ctMark> = {
   noctis: NoctisMark,
   aria2t: Aria2tMark,
+  chatrig: ChatrigMark,
   next: C0nn3ctMark,
 };
 
@@ -76,6 +83,11 @@ function links(p: Project): { lead: PaneLink; rest: PaneLink[] } {
     return {
       lead: { label: t('home.work.link_site'), href: ARIA2T_SITE, icon: Globe },
       rest: [{ label: t('home.work.link_src'), href: ARIA2T_SRC, icon: Github }],
+    };
+  if (p === 'chatrig')
+    return {
+      lead: { label: t('home.work.link_site'), href: CHATRIG_SITE, icon: Globe },
+      rest: [{ label: t('home.work.link_src'), href: CHATRIG_SRC, icon: Github }],
     };
   return {
     lead: { label: t('home.work.link_suggest'), href: mailto(t('mail.suggest')), icon: Mail },
@@ -114,14 +126,14 @@ function Screen({ project, onOpen, auto }: ScreenProps) {
     return (
       <div className="pane pane-shot pane-stage border-0 text-on-stage">
         {/* The same frame a capture gets, so the workshop's pane is the size of
-            the other two rather than the height of the words inside it: it used
+            the others rather than the height of the words inside it: it used
             to measure 300px against their 400 at 1440. */}
         <div className="shot-frame">
           <div
             aria-hidden
             className="absolute inset-0 bg-[radial-gradient(62%_72%_at_76%_16%,rgb(var(--glow-noctis)/0.24),transparent_72%)]"
           />
-          {/* The hollow lamp from the index, at the size the other two panes
+          {/* The hollow lamp from the index, at the size the other panes
               give a capture: the page's own glyph for "not yet", with the
               scan band passing through it. The one line under it is the
               index's status for the row, so the pane and the index agree. */}
